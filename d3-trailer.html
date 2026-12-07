@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Day 3 Unlocked — Destroy the Trailer | Free Mind Protocol</title>
+
+  <!-- Google Analytics 4 -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=SEU_ID_GA4"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'SEU_ID_GA4');
+  </script>
+
+  <!-- Microsoft Clarity -->
+  <script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+      c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+      t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+      y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "SEU_ID_CLARITY");
+  </script>
+
+  <style>
+    :root {
+      --bg: #0b0d10;
+      --card: #14181f;
+      --border: #232a36;
+      --text: #e6eaf0;
+      --muted: #9aa4b2;
+      --accent: #ef4444;
+      --green: #22c55e;
+      --amber: #f59e0b;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      line-height: 1.65;
+      padding: 20px 16px 72px;
+    }
+    .container { max-width: 660px; margin: 0 auto; }
+
+    /* Progress Stepper */
+    .stepper {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      margin-bottom: 22px;
+    }
+    .step-pill {
+      background: #12161e;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 6px;
+      text-align: center;
+      font-size: 11px;
+      font-weight: 700;
+      color: #64748b;
+    }
+    .step-pill.done {
+      border-color: rgba(34,197,94,0.4);
+      background: rgba(34,197,94,0.06);
+      color: #4ade80;
+    }
+    .step-pill.active {
+      border-color: var(--green);
+      background: rgba(34,197,94,0.16);
+      color: #fff;
+    }
+    .step-pill.next-cta {
+      border-color: rgba(245,158,11,0.5);
+      background: rgba(245,158,11,0.1);
+      color: #fde68a;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #86efac;
+      border: 1px solid rgba(34,197,94,0.35);
+      padding: 6px 12px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+      background: rgba(34,197,94,0.08);
+    }
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 8px var(--green);
+    }
+    h1 { font-size: 30px; line-height: 1.16; font-weight: 800; color: #fff; margin-bottom: 14px; }
+    h2 { font-size: 23px; color: #fff; line-height: 1.25; margin-bottom: 12px; }
+    h3 { font-size: 17px; color: #fff; margin: 18px 0 8px; }
+    p { margin-bottom: 15px; font-size: 16px; }
+    ul { padding-left: 20px; margin-bottom: 16px; }
+    ul li { margin-bottom: 9px; font-size: 15.5px; }
+
+    .science-strip {
+      background: #10141b;
+      border: 1px solid #263042;
+      border-left: 3px solid var(--amber);
+      border-radius: 0 12px 12px 0;
+      padding: 15px 16px;
+      margin: 20px 0;
+      font-size: 15px;
+      color: #cbd5e1;
+    }
+    .science-strip strong { color: #fde68a; }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px;
+      margin: 22px 0;
+    }
+    .step-label {
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--amber);
+      margin-bottom: 8px;
+      display: block;
+    }
+    .callout-why {
+      border-left: 3px solid var(--green);
+      background: rgba(34,197,94,0.06);
+      padding: 14px 16px;
+      border-radius: 0 10px 10px 0;
+      margin: 18px 0;
+      font-size: 15px;
+    }
+    .callout-warn {
+      border-left: 3px solid var(--accent);
+      background: rgba(239,68,68,0.07);
+      padding: 14px 16px;
+      border-radius: 0 10px 10px 0;
+      margin: 18px 0;
+      font-size: 15px;
+    }
+    .callout-why strong { color: #86efac; }
+    .callout-warn strong { color: #fca5a5; }
+
+    .divider {
+      border: none;
+      border-top: 1px solid #263042;
+      margin: 36px 0 28px;
+    }
+    .recap-box {
+      background: #10151d;
+      border: 1px solid #263245;
+      border-radius: 14px;
+      padding: 18px 20px;
+      margin-bottom: 22px;
+    }
+    .recap-item { font-size: 14.5px; color: #cbd5e1; margin-bottom: 7px; }
+    .recap-item strong { color: #86efac; }
+
+    .alert-banner {
+      background: rgba(239,68,68,0.1);
+      border: 1px solid rgba(239,68,68,0.35);
+      border-radius: 14px;
+      padding: 20px;
+      margin-bottom: 22px;
+    }
+    .alert-tag {
+      color: #fca5a5;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+      display: block;
+    }
+    .proof-bar {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      background: rgba(34,197,94,0.1);
+      border: 1px solid rgba(34,197,94,0.35);
+      color: #dcfce7;
+      font-size: 14.5px;
+      font-weight: 700;
+      padding: 12px 16px;
+      border-radius: 12px;
+      margin: 22px 0;
+      text-align: center;
+    }
+    .compare-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin: 20px 0;
+    }
+    @media (max-width: 560px) {
+      .compare-grid { grid-template-columns: 1fr; }
+    }
+    .compare-col {
+      background: #11151c;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+    }
+    .compare-col.win {
+      border-color: rgba(34,197,94,0.45);
+      background: rgba(34,197,94,0.04);
+    }
+    .compare-col h4 {
+      font-size: 14px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 10px;
+    }
+    .compare-col.lose h4 { color: #fca5a5; }
+    .compare-col.win h4 { color: #86efac; }
+    .compare-col p { font-size: 14px; color: #cbd5e1; margin-bottom: 8px; }
+
+    .testimonials { display: grid; gap: 12px; margin: 22px 0; }
+    .t-card {
+      background: #12161e;
+      border: 1px solid #252e3d;
+      border-radius: 12px;
+      padding: 16px 18px;
+    }
+    .t-stars { color: var(--amber); font-size: 14px; letter-spacing: 2px; margin-bottom: 6px; }
+    .t-quote { font-size: 14.5px; color: #e2e8f0; margin-bottom: 10px; font-style: italic; }
+    .t-author { font-size: 13px; font-weight: 700; color: #86efac; }
+
+    .offer-box {
+      background: linear-gradient(180deg, #161d28 0%, #0f131a 100%);
+      border: 2px solid var(--green);
+      border-radius: 18px;
+      padding: 28px 22px;
+      margin-top: 26px;
+      text-align: center;
+      box-shadow: 0 12px 40px rgba(34,197,94,0.12);
+    }
+    .price-row { margin: 16px 0 8px; }
+    .price-old { text-decoration: line-through; color: var(--muted); font-size: 18px; margin-right: 8px; }
+    .price-now { font-size: 42px; font-weight: 900; color: #fff; }
+    .price-sub { font-size: 13.5px; color: #86efac; margin-bottom: 18px; font-weight: 600; }
+    .cta-btn {
+      display: block;
+      width: 100%;
+      padding: 18px 20px;
+      border-radius: 12px;
+      background: var(--green);
+      color: #052e16;
+      font-size: 17px;
+      font-weight: 900;
+      text-decoration: none;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      box-shadow: 0 6px 20px rgba(34,197,94,0.35);
+      transition: transform 0.12s ease;
+    }
+    .cta-btn:hover { transform: translateY(-1px); }
+    .offer-list { text-align: left; margin: 18px 0 22px; }
+    .offer-list li {
+      list-style: none;
+      position: relative;
+      padding-left: 24px;
+      margin-bottom: 10px;
+      font-size: 15px;
+    }
+    .offer-list li::before {
+      content: "✔";
+      position: absolute;
+      left: 0;
+      color: var(--green);
+      font-weight: 800;
+    }
+    .reward-pill {
+      background: rgba(245,158,11,0.1);
+      border: 1px solid rgba(245,158,11,0.35);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin: 14px 0 20px;
+      font-size: 14px;
+      color: #fde68a;
+      text-align: left;
+    }
+    .trust-row {
+      font-size: 12.5px;
+      color: #cbd5e1;
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid #263042;
+      margin-bottom: 0;
+    }
+    .footer { text-align: center; margin-top: 36px; font-size: 12px; color: #64748b; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="stepper">
+      <div class="step-pill done">✔ DAY 1<br>Algorithm</div>
+      <div class="step-pill done">✔ DAY 2<br>Nervous Sys</div>
+      <div class="step-pill active">● DAY 3<br>The Illusion</div>
+      <div class="step-pill next-cta">⚡ DAY 4–30<br>Full System</div>
+    </div>
+
+    <div class="badge">🔓 LEVEL 3 UNLOCKED • DAY 3 OF 3</div>
+
+    <h1>Destroy the Trailer + The Analog Win</h1>
+    <p>Day 1 blinded the algorithm. Day 2 gave you control over your nervous system. Today we kill the root illusion that keeps pulling you back.</p>
+    <p>Porn and endless scrolling sell a rigged lie: your brain only plays the <strong>trailer</strong> (the promise of intense relief) and edits out the <strong>ending of the movie</strong>.</p>
+
+    <div class="science-strip">
+      <strong>The "Wanting vs. Liking" Trap:</strong> Neuroscience pioneers <strong>Olds &amp; Milner</strong>—and <em>Your Brain on Porn</em> researcher <strong>Gary Wilson</strong>—showed why you can scroll through dozens of tabs without ever feeling satisfied. It's the <strong>Coolidge Effect</strong>: infinite novelty spikes dopamine (<em>wanting</em>) while crushing real satisfaction (<em>liking</em>). You aren't chasing pleasure—you're chasing a mirage that leaves your brain flooded with energy-draining prolactin seconds later.
+    </div>
+
+    <div class="card">
+      <span class="step-label">DAY 3 PROTOCOL • 10 MINUTES TONIGHT</span>
+      <h2>Expose the Crash Before You Click</h2>
+
+      <h3>Step 1 — The 10-Second Fast-Forward (1 minute)</h3>
+      <p>The next time a strong urge hits, don't fight it. Close your eyes for 10 seconds and fast-forward past the fake trailer straight to <strong>10 seconds AFTER the act</strong>: picture yourself staring at the cold screen, the heavy silence in the room, the sudden crash in drive, and the quiet regret. Force your brain to taste the chemical hangover <em>before</em> your finger clicks.</p>
+
+      <h3>Step 2 — The 10-Minute Analog Win (Tonight, screen-free)</h3>
+      <p>Tonight, charge your phone <strong>outside your bedroom</strong>—eliminating the #1 relapse zone without effort. Before sleep, spend 10 minutes on one genuinely rewarding offline ritual (zero chores, zero boredom):</p>
+      <ul>
+        <li>Read 5–10 pages of an actually gripping physical book (a thriller, biography, sci-fi—something you enjoy).</li>
+        <li>Stretch tight muscles while listening to a favorite album, sketch, or spend 10 minutes on a hands-on hobby.</li>
+      </ul>
+
+      <div class="callout-why">
+        <strong>Why this locks in the habit:</strong> Fast-forwarding shatters the fake glamour of the urge. Replacing midnight scrolling with a 10-minute ritual you genuinely look forward to teaches your brain that real life beats pixels—turning discipline into a positive craving you actually want to repeat tomorrow.
+      </div>
+
+      <div class="callout-warn">
+        <strong>What happens if you skip this:</strong> Your brain keeps replaying the same fake trailer every week, trading your sleep, focus, and ambition for a few minutes of numbness that always leave you emptier than before.
+      </div>
+    </div>
+
+    <hr class="divider" />
+
+    <!-- FUNNEL SQUEEZE -->
+    <div class="recap-box">
+      <span class="step-label" style="color:#86efac; margin-bottom:10px;">LOOK AT WHAT YOU JUST BUILT IN 72 HOURS</span>
+      <div class="recap-item"><strong>✔ Day 1:</strong> Blinded your feed and proved putting the phone down feels good.</div>
+      <div class="recap-item"><strong>✔ Day 2:</strong> Installed a circuit breaker and felt your nervous system calm down on command.</div>
+      <div class="recap-item" style="margin-bottom:0;"><strong>✔ Day 3:</strong> Exposed the Coolidge illusion and reclaimed your nights.</div>
+    </div>
+
+    <div class="alert-banner">
+      <span class="alert-tag">⚠️ STOP HERE — WHAT HAPPENS TOMORROW (DAY 4) DECIDES EVERYTHING</span>
+      <h2>You Just Built Momentum. Don't Let Day 4 Erase It.</h2>
+      <p>For 72 hours, you caught your brain off guard. <strong>Starting tomorrow, it counter-attacks.</strong></p>
+      <p style="margin-bottom:0;">Around <strong>Day 4</strong>, two well-documented neurological traps hit: <strong>The Negotiator</strong> (a calm, rational voice whispering <em>"You proved you have control—one quick look won't hurt"</em>) and the <strong>Week 2 Flatline</strong> (heavy boredom and flat energy while your dopamine receptors rebuild, where most people panic, "test" themselves, and wipe out everything they built).</p>
+    </div>
+
+    <div class="proof-bar">
+      <span class="dot"></span> Join 1120+ people using the full Day 4–30 Interactive Reset System
+    </div>
+
+    <div class="compare-grid">
+      <div class="compare-col lose">
+        <h4>❌ Stopping at Day 3</h4>
+        <p>• Face the Day 4 "Negotiator" voice completely unguided tomorrow night.</p>
+        <p>• Get blindsided by the Week 2 Flatline and think something is wrong with you.</p>
+        <p>• Drift back into the exact same 2 AM algorithm loop by next weekend.</p>
+      </div>
+      <div class="compare-col win">
+        <h4>✔ Advancing to Day 4–30</h4>
+        <p>• Tap the Live Craving Navigator anytime an urge hits—morning, afternoon, or 2 AM.</p>
+        <p>• Follow the exact Day 4–30 roadmap built for every stage (Negotiator, HALT, Flatline).</p>
+        <p>• Download the clickable 16-chapter PDF to keep offline permanently.</p>
+      </div>
+    </div>
+
+    <h3 style="text-align:center; margin-top:26px; font-size:19px;">Feedback From People Past Day 4</h3>
+    <div class="testimonials">
+      <div class="t-card">
+        <div class="t-stars">★★★★★</div>
+        <p class="t-quote">"Day 4 almost got me. That calm voice saying 'just 5 minutes won't ruin anything' showed up right on schedule. I tapped 'Negotiating Voice' on the navigator and killed the urge in 3 minutes. First time in 4 years I made it past two weeks."</p>
+        <div class="t-author">Marcus T. — Currently on Day 16</div>
+      </div>
+      <div class="t-card">
+        <div class="t-stars">★★★★★</div>
+        <p class="t-quote">"I wasted way more than twenty bucks on blocker apps I deleted in ten seconds. Being able to open this on my phone multiple times a day—tap what I'm feeling and get an exact move—completely changed my nights."</p>
+        <div class="t-author">Kevin M. — Currently on Day 11</div>
+      </div>
+      <div class="t-card">
+        <div class="t-stars">★★★★★</div>
+        <p class="t-quote">"Week 2 hit hard and I thought my energy was gone for good. The Flatline chapter saved my streak, and having the clickable PDF offline on my phone makes it impossible to forget the rules. My focus at work is sharper than it's been in years."</p>
+        <div class="t-author">Daniel R. — Completed Day 30</div>
+      </div>
+    </div>
+
+    <div class="offer-box">
+      <span class="step-label" style="color:#86efac;">KEEP YOUR STREAK ALIVE • CONTINUE TO DAY 4</span>
+      <h2>Free Mind Protocol: Days 4–30 Interactive System</h2>
+
+      <div class="price-row">
+        <span class="price-old">$39.00</span>
+        <span class="price-now">$19.90</span>
+      </div>
+      <div class="price-sub">One-time payment • No subscription • Instant lifetime access</div>
+
+      <ul class="offer-list">
+        <li><strong>24/7 Live Craving Navigator (Web App):</strong> Use it as many times a day as you need—search or tap what you feel right now (strong urge, negotiating voice, stress, boredom, Flatline, or slip-up) and get an immediate counter-move in seconds.</li>
+        <li><strong>Complete Day 4 to Day 30 Field Protocol:</strong> Organized stage-by-stage to match what your brain actually feels each week—pairing sharp neuroscience maneuvers with enjoyable screen-free resets.</li>
+        <li><strong>The Anti-Negotiator &amp; HALT Trigger Radar:</strong> Shut down hidden emotional triggers (hunger, stress, loneliness, fatigue) hours before they become a relapse.</li>
+        <li><strong>The Flatline Survival Guide + Urge Surfing:</strong> Cross Weeks 2 &amp; 3 with confidence—never falling for the "functionality test" trap.</li>
+        <li><strong>Energy Transmutation &amp; The 3 Iron Laws:</strong> Redirect your recovered drive into your career, physique, and real life permanently.</li>
+      </ul>
+
+      <div class="reward-pill">
+        <strong>📘 Included Offline Download:</strong> Get the complete, newly edited <strong>16-Chapter Free Mind Protocol Clickable PDF</strong> (with clickable emotion &amp; day index) stored privately for lifetime access.
+      </div>
+
+      <a href="https://buy.stripe.com/9B64gB9Zm10MdiVa2M8k800" class="cta-btn" id="stripeCta">
+        CONTINUE TO DAY 4 NOW ($19.90) →
+      </a>
+
+      <p class="trust-row">🔒 Encrypted Stripe Checkout • Discreet Billing • 7-Day Guarantee • Instant Access</p>
+    </div>
+
+    <div class="footer">Free Mind Protocol • Private Cognitive Reset</div>
+  </div>
+
+  <script>
+    document.getElementById("stripeCta").addEventListener("click", function() {
+      if (typeof gtag === "function") {
+        gtag("event", "begin_checkout", {
+          currency: "USD",
+          value: 19.90,
+          item_name: "Free Mind Days 4-30 Interactive System"
+        });
+      }
+    });
+  </script>
+</body>
+</html>

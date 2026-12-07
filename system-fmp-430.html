@@ -1,0 +1,853 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Free Mind Protocol — Days 4–30 Interactive Field System</title>
+  <meta name="robots" content="noindex, nofollow" />
+
+  <!-- Google Analytics 4 -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=SEU_ID_GA4"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'SEU_ID_GA4');
+  </script>
+
+  <!-- Microsoft Clarity -->
+  <script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+      c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+      t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+      y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "SEU_ID_CLARITY");
+  </script>
+
+  <style>
+    :root {
+      --bg: #0b0d10;
+      --card: #14181f;
+      --card-hover: #1a202a;
+      --border: #232a36;
+      --text: #e6eaf0;
+      --muted: #9aa4b2;
+      --accent: #ef4444;
+      --green: #22c55e;
+      --amber: #f59e0b;
+      --blue: #38bdf8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      line-height: 1.6;
+      padding: 20px 16px 80px;
+    }
+    .container { max-width: 700px; margin: 0 auto; }
+
+    /* Top Header */
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #86efac;
+      border: 1px solid rgba(34,197,94,0.35);
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(34,197,94,0.08);
+    }
+    .dot {
+      width: 8px; height: 8px; border-radius: 50%;
+      background: var(--green); box-shadow: 0 0 8px var(--green);
+    }
+    .pdf-top-link {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #fde68a;
+      text-decoration: none;
+      border: 1px solid rgba(245,158,11,0.35);
+      background: rgba(245,158,11,0.08);
+      padding: 6px 12px;
+      border-radius: 999px;
+    }
+    h1 { font-size: 28px; line-height: 1.18; font-weight: 800; color: #fff; margin-bottom: 8px; }
+    .subtitle { font-size: 15.5px; color: var(--muted); margin-bottom: 20px; }
+
+    /* Search Bar + Hints */
+    .search-box-panel {
+      background: #11151c;
+      border: 1px solid #283244;
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 20px;
+    }
+    .search-wrap { position: relative; margin-bottom: 10px; }
+    .search-input {
+      width: 100%;
+      padding: 14px 16px 14px 44px;
+      border-radius: 10px;
+      border: 1px solid #334155;
+      background: #0b0d10;
+      color: #fff;
+      font-size: 15px;
+      outline: none;
+    }
+    .search-input:focus { border-color: var(--green); }
+    .search-icon {
+      position: absolute; left: 15px; top: 50%; transform: translateY(-50%);
+      font-size: 16px; color: var(--muted); pointer-events: none;
+    }
+    .search-hints-label {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 8px;
+      display: block;
+    }
+    .hint-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+    .hint-chip {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid #2c3648;
+      color: #cbd5e1;
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .hint-chip:hover {
+      border-color: var(--green);
+      color: #86efac;
+    }
+    .search-status {
+      display: none;
+      font-size: 13px;
+      color: #fde68a;
+      background: rgba(245,158,11,0.08);
+      border: 1px solid rgba(245,158,11,0.25);
+      border-radius: 8px;
+      padding: 9px 12px;
+      margin-top: 8px;
+    }
+    .search-status.visible { display: block; }
+
+    /* Live Craving Navigator */
+    .nav-label {
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--amber);
+      margin-bottom: 10px;
+      display: block;
+    }
+    .mood-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+    @media (max-width: 480px) { .mood-grid { grid-template-columns: 1fr; } }
+    .mood-btn {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 13px 14px;
+      text-align: left;
+      color: #fff;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .mood-btn:hover { background: var(--card-hover); border-color: #3b475c; }
+    .mood-btn.active {
+      border-color: var(--green);
+      background: rgba(34,197,94,0.12);
+      color: #dcfce7;
+    }
+    .mood-btn span.sub {
+      display: block; font-size: 12px; font-weight: 400; color: var(--muted); margin-top: 2px;
+    }
+
+    /* Emergency Result Drawer */
+    .sos-panel {
+      display: none;
+      background: linear-gradient(180deg, #171d27 0%, #11151d 100%);
+      border: 1.5px solid var(--green);
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 28px;
+      box-shadow: 0 10px 30px rgba(34,197,94,0.1);
+    }
+    .sos-panel.open { display: block; }
+    .sos-header {
+      display: flex; justify-content: space-between; align-items: flex-start; gap: 10px;
+      margin-bottom: 12px;
+    }
+    .sos-close {
+      background: rgba(255,255,255,0.06); border: 1px solid var(--border);
+      color: var(--muted); border-radius: 8px; padding: 4px 10px;
+      font-size: 12px; font-weight: 700; cursor: pointer;
+    }
+    .sos-title { font-size: 20px; font-weight: 800; color: #fff; line-height: 1.25; }
+    .sos-step {
+      background: rgba(255,255,255,0.03);
+      border-left: 3px solid var(--green);
+      padding: 12px 14px;
+      border-radius: 0 10px 10px 0;
+      margin: 10px 0;
+      font-size: 14.5px;
+    }
+    .sos-step.phys { border-left-color: var(--amber); }
+    .sos-step strong { color: #fff; }
+
+    /* 10-Min Timer inside SOS */
+    .timer-strip {
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;
+      background: #0b0d10; border: 1px solid #2e3748; border-radius: 12px;
+      padding: 12px 14px; margin-top: 14px;
+    }
+    .timer-readout {
+      font-size: 24px; font-weight: 900; font-variant-numeric: tabular-nums; color: var(--green);
+    }
+    .timer-btn {
+      background: var(--green); color: #052e16; border: none; border-radius: 8px;
+      padding: 10px 14px; font-size: 13px; font-weight: 800; cursor: pointer;
+    }
+
+    /* Roadmap Section */
+    .section-title {
+      font-size: 20px; font-weight: 800; color: #fff; margin: 28px 0 6px;
+    }
+    .section-desc { font-size: 14.5px; color: var(--muted); margin-bottom: 16px; }
+
+    .phase-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      margin-bottom: 14px;
+      overflow: hidden;
+    }
+    .phase-card.hidden { display: none; }
+    .phase-trigger {
+      width: 100%;
+      background: transparent;
+      border: none;
+      padding: 18px 20px;
+      text-align: left;
+      color: #fff;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .phase-trigger:hover { background: rgba(255,255,255,0.02); }
+    .phase-tag {
+      font-size: 11px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase;
+      color: var(--amber); display: block; margin-bottom: 4px;
+    }
+    .phase-name { font-size: 18px; font-weight: 800; color: #fff; display: block; }
+    .phase-feel { font-size: 13px; color: var(--muted); display: block; margin-top: 3px; }
+    .chevron { font-size: 18px; color: var(--muted); transition: transform 0.2s; }
+    .phase-card.open .chevron { transform: rotate(180deg); color: var(--green); }
+
+    .phase-body {
+      display: none;
+      padding: 0 20px 22px;
+      border-top: 1px solid #1f2633;
+    }
+    .phase-card.open .phase-body { display: block; }
+
+    .phase-body h3 { font-size: 16px; color: #fff; margin: 18px 0 8px; }
+    .phase-body p { font-size: 15px; color: #d5dce6; margin-bottom: 12px; }
+    .phase-body ul { padding-left: 18px; margin-bottom: 14px; }
+    .phase-body li { font-size: 14.5px; color: #d5dce6; margin-bottom: 8px; }
+
+    .action-box {
+      background: rgba(34,197,94,0.06);
+      border: 1px solid rgba(34,197,94,0.28);
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-top: 16px;
+      font-size: 14.5px;
+    }
+    .action-box strong { color: #86efac; }
+
+    .ebook-ref-box {
+      background: rgba(245,158,11,0.07);
+      border: 1px solid rgba(245,158,11,0.32);
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-top: 14px;
+      font-size: 14px;
+      color: #e2e8f0;
+    }
+    .ebook-ref-title {
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #fde68a;
+      display: block;
+      margin-bottom: 8px;
+    }
+    .ebook-ref-box ul {
+      margin-bottom: 10px;
+      padding-left: 18px;
+    }
+    .ebook-ref-box li {
+      font-size: 13.5px;
+      color: #fde68a;
+      margin-bottom: 5px;
+    }
+    .ebook-inline-link {
+      color: #86efac;
+      font-weight: 700;
+      text-decoration: underline;
+    }
+
+    /* Offline PDF Download Card */
+    .pdf-card {
+      background: linear-gradient(180deg, #161d28 0%, #0f131a 100%);
+      border: 1.5px solid rgba(245,158,11,0.45);
+      border-radius: 16px;
+      padding: 24px 20px;
+      margin-top: 30px;
+      text-align: center;
+    }
+    .pdf-btn {
+      display: inline-block;
+      width: 100%;
+      margin-top: 14px;
+      padding: 16px;
+      border-radius: 12px;
+      background: var(--amber);
+      color: #1c1100;
+      font-size: 16px;
+      font-weight: 900;
+      text-decoration: none;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+    .no-results {
+      display: none; text-align: center; padding: 24px;
+      color: var(--muted); font-size: 15px;
+    }
+    .footer { text-align: center; margin-top: 36px; font-size: 12px; color: #64748b; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="top-bar">
+      <div class="badge"><span class="dot"></span> MEMBER ACCESS • DAYS 4–30</div>
+      <a href="#pdfDownload" class="pdf-top-link">📘 Offline PDF</a>
+    </div>
+
+    <h1>Free Mind Protocol: Live Field System</h1>
+    <p class="subtitle">Bookmark this page on your phone. Open it anytime—morning, afternoon, or 2 AM—tap what you feel, or follow your Day 4–30 stage below.</p>
+
+    <!-- Search Bar with Topic Hints & Clear Status -->
+    <div class="search-box-panel">
+      <div class="search-wrap">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="searchInput" class="search-input" placeholder="Type a keyword below (e.g. negotiator, urge, bored, flatline, relapse)..." />
+      </div>
+      <span class="search-hints-label">Try one of these 10 topic keywords (tap to test):</span>
+      <div class="hint-chips" id="hintChips">
+        <button type="button" class="hint-chip" data-word="negotiator">negotiator</button>
+        <button type="button" class="hint-chip" data-word="urge">urge</button>
+        <button type="button" class="hint-chip" data-word="bored">bored</button>
+        <button type="button" class="hint-chip" data-word="stress">stress</button>
+        <button type="button" class="hint-chip" data-word="lonely">lonely</button>
+        <button type="button" class="hint-chip" data-word="sleep">sleep</button>
+        <button type="button" class="hint-chip" data-word="flatline">flatline</button>
+        <button type="button" class="hint-chip" data-word="energy">energy</button>
+        <button type="button" class="hint-chip" data-word="relapse">relapse</button>
+        <button type="button" class="hint-chip" data-word="habits">habits</button>
+      </div>
+      <div class="search-status" id="searchStatus"></div>
+    </div>
+
+    <!-- Live Craving Navigator -->
+    <span class="nav-label">⚡ LIVE CRAVING NAVIGATOR — WHAT ARE YOU FEELING RIGHT NOW?</span>
+    <div class="mood-grid">
+      <button class="mood-btn" data-sos="negotiator">
+        <span>🗣️</span>
+        <div>My brain is negotiating<span class="sub">"Just 5 minutes won't hurt"</span></div>
+      </button>
+      <button class="mood-btn" data-sos="urge">
+        <span>⚡</span>
+        <div>Strong urge right now<span class="sub">Need an instant circuit breaker</span></div>
+      </button>
+      <button class="mood-btn" data-sos="halt">
+        <span>😮‍💨</span>
+        <div>Stressed, bored or lonely<span class="sub">HALT-B emotional trigger</span></div>
+      </button>
+      <button class="mood-btn" data-sos="flatline">
+        <span>🪫</span>
+        <div>Empty / Zero libido<span class="sub">Week 2–3 Flatline panic</span></div>
+      </button>
+      <button class="mood-btn" data-sos="energy">
+        <span>🔋</span>
+        <div>Restless / High energy<span class="sub">Turn tension into drive</span></div>
+      </button>
+      <button class="mood-btn" data-sos="relapse">
+        <span>🚨</span>
+        <div>I slipped / Relapsed<span class="sub">Stop the Chaser Effect now</span></div>
+      </button>
+    </div>
+
+    <!-- Dynamic SOS Panel -->
+    <div class="sos-panel" id="sosPanel">
+      <div class="sos-header">
+        <div>
+          <span class="nav-label" style="margin-bottom:4px; color:#86efac;">IMMEDIATE COUNTER-MOVE</span>
+          <div class="sos-title" id="sosTitle"></div>
+        </div>
+        <button class="sos-close" id="sosClose">✕ Close</button>
+      </div>
+      <div id="sosContent"></div>
+    </div>
+
+    <!-- 5-Phase Roadmap -->
+    <div class="section-title">Your Day 4 to Day 30 Field Roadmap</div>
+    <p class="section-desc">Tap your current stage for the quick summary, or open the matching chapters in the eBook for deeper context.</p>
+
+    <div id="noResults" class="no-results">No matching section found. Try one of the 10 keywords above: <strong>negotiator</strong>, <strong>urge</strong>, <strong>bored</strong>, <strong>stress</strong>, <strong>lonely</strong>, <strong>sleep</strong>, <strong>flatline</strong>, <strong>energy</strong>, <strong>relapse</strong>, or <strong>habits</strong>.</div>
+
+    <!-- PHASE 1 -->
+    <div class="phase-card open" data-keywords="day 4 day 5 day 6 day 7 week 1 negotiator used car salesman halt hungry angry lonely tired bored stress pink cloud grayscale bedroom phone hygiene environment mirror dopamine menu habits chapter 6 chapter 7 chapter 8 chapter 9">
+      <button class="phase-trigger">
+        <div>
+          <span class="phase-tag">PHASE 1 • DAYS 4 TO 7</span>
+          <span class="phase-name">The Counter-Attack (Beating Week 1)</span>
+          <span class="phase-feel">What you feel: Negotiating voice, irritability, aggressive boredom, or fake "Pink Cloud" euphoria.</span>
+        </div>
+        <span class="chevron">▾</span>
+      </button>
+      <div class="phase-body">
+        <h3>1. Expose the "Used Car Salesman" (Day 4–5)</h3>
+        <p>When novelty fades around Day 4, your limbic system bribes your rational brain with calm excuses: <em>"You proved you have control. Just 5 minutes won't ruin anything."</em> Do not debate this voice. Label it immediately: <strong>"That's withdrawal negotiating, not me."</strong></p>
+
+        <h3>2. Run the HALT-B Check-In (Emotional Triggers)</h3>
+        <p>Relapse is rarely high libido—it is your brain asking for anesthesia. Before touching a screen, check all five:</p>
+        <ul>
+          <li><strong>Hungry:</strong> Low blood sugar shuts down prefrontal self-control. Drink water and eat protein or fruit; wait 15 minutes.</li>
+          <li><strong>Angry / Anxious:</strong> Stress needs physical release, not pixels. Do 20 push-ups or splash cold water on your face.</li>
+          <li><strong>Lonely:</strong> Screens simulate connection like drinking saltwater. Call a friend (voice, not text) or walk into a coffee shop.</li>
+          <li><strong>Tired:</strong> Willpower is a battery that hits red by 11 PM. Close your eyes, sleep, or do 10 minutes of NSDR—never scroll to "relax."</li>
+          <li><strong>Bored:</strong> Boredom is where creativity is rebuilt. Never kill boredom with infinite feeds.</li>
+        </ul>
+
+        <h3>3. Environment Architecture (Friction Wins)</h3>
+        <ul>
+          <li><strong>Golden Rule:</strong> Your phone sleeps outside the bedroom permanently. Buy a cheap alarm clock.</li>
+          <li><strong>Grayscale Mode:</strong> Turn your screen black-and-white in Accessibility settings to cut visual pull immediately.</li>
+          <li><strong>The Desk Mirror:</strong> Place a small mirror near your monitor—seeing your own eyes restores self-awareness instantly.</li>
+          <li><strong>Beware the "Pink Cloud":</strong> If you feel invincible on Day 5, stay alert. Euphoria fades quickly; trust the system, not your mood.</li>
+        </ul>
+
+        <div class="action-box">
+          <strong>Daily Reset (Mental + Physical):</strong> Build a 3-item <strong>Clean Dopamine Menu</strong> (5-min: cold water + 20 jumping jacks; 20-min: cook a real snack or walk outside without your phone; 60-min: gym or hands-on hobby). When boredom hits, don't think—pick from the menu.
+        </div>
+
+        <div class="ebook-ref-box">
+          <span class="ebook-ref-title">📘 Go Deeper in the eBook for Phase 1 (Days 4–7)</span>
+          <ul>
+            <li>CHAPTER 6: DIGITAL HYGIENE (SMART BLOCKING)</li>
+            <li>CHAPTER 7: IDENTIFYING THE TRIGGERS (HALT TECHNIQUE)</li>
+            <li>CHAPTER 8: THE NEW ENVIRONMENT (ARCHITECTURE OF THE DISCIPLINE)</li>
+            <li>CHAPTER 9: WEEK 1 - ABSTINENCE (THE NECESSARY HELL)</li>
+          </ul>
+          <a href="https://drive.google.com/file/d/1VNDKx10G0PeOIlK4OMauKnPdEP52xqWM/view" target="_blank" rel="noopener" class="ebook-inline-link">Open eBook in Google Drive to read Chapters 6–9 →</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- PHASE 2 -->
+    <div class="phase-card" data-keywords="day 8 day 9 day 10 day 11 day 12 day 13 wave urge surfing panic button 10 minute rule cold water pepper emergency audio sos night craving sleep chapter 10 chapter 12">
+      <button class="phase-trigger">
+        <div>
+          <span class="phase-tag">PHASE 2 • DAYS 8 TO 13</span>
+          <span class="phase-name">Riding the Waves (Urge Surfing &amp; Panic Button)</span>
+          <span class="phase-feel">What you feel: Sudden nighttime spikes that feel like they will keep growing until you cave.</span>
+        </div>
+        <span class="chevron">▾</span>
+      </button>
+      <div class="phase-body">
+        <h3>1. Urge Surfing (The 20-Minute Wave)</h3>
+        <p>Cravings are not a straight line rising forever—they are ocean waves. Without feeding them with mental fantasy, a chemical urge peaks and breaks in <strong>15 to 20 minutes</strong> whether you relapse or not.</p>
+        <ul>
+          <li><strong>Name it:</strong> "An urge wave just arrived."</li>
+          <li><strong>Locate it in your body:</strong> Chest tightness, stomach tension, restless hands? Focus on the physical sensation, not the fantasy.</li>
+          <li><strong>Breathe through it:</strong> Use slow exhalations like a surfboard and watch the wave lose power and fade.</li>
+        </ul>
+
+        <h3>2. Set Up Your Panic Button (Before a Crisis Hits)</h3>
+        <p>When your rational brain shuts down, logic fails. Pre-install one sudden pattern interrupt today:</p>
+        <ul>
+          <li><strong>Thermal Shock:</strong> Dip your face in ice-cold water for 20–30 seconds to trigger the mammalian dive reflex and drop heart rate immediately.</li>
+          <li><strong>Emergency Voice Memo:</strong> Record a 30-second audio while sharp and sober telling your future self why not to throw away your streak. Rule: listen to it before clicking anything.</li>
+          <li><strong>Sensory Shock:</strong> One drop of hot sauce or biting into a fresh lemon slice forces your brain off the dopamine loop instantly.</li>
+        </ul>
+
+        <h3>3. The 10-Minute Rule</h3>
+        <p>Never tell a panicking brain "never again." Say: <em>"I will wait 10 minutes sitting away from my phone before deciding."</em> Compulsion demands NOW—forcing LATER starves it.</p>
+
+        <div class="action-box">
+          <strong>Daily Reset (Mental + Physical):</strong> Practice "dry training" once today on a tiny urge (an itch, checking a message, or a sweet snack)—wait 5 minutes and watch it dissolve. Then get 10 minutes of brisk movement outdoors.
+        </div>
+
+        <div class="ebook-ref-box">
+          <span class="ebook-ref-title">📘 Go Deeper in the eBook for Phase 2 (Days 8–13)</span>
+          <ul>
+            <li>CHAPTER 10: THE "EMERGENCY SURFER" TECHNIQUE</li>
+            <li>CHAPTER 12: THE PANIC BUTTON</li>
+          </ul>
+          <a href="https://drive.google.com/file/d/1VNDKx10G0PeOIlK4OMauKnPdEP52xqWM/view" target="_blank" rel="noopener" class="ebook-inline-link">Open eBook in Google Drive to read Chapters 10 &amp; 12 →</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- PHASE 3 -->
+    <div class="phase-card" data-keywords="day 14 day 15 day 16 day 17 day 18 day 19 day 20 day 21 week 2 week 3 flatline desert zero libido empty numbness test functionality impotence habits chapter 11">
+      <button class="phase-trigger">
+        <div>
+          <span class="phase-tag">PHASE 3 • DAYS 14 TO 21</span>
+          <span class="phase-name">Crossing the Desert (The Flatline)</span>
+          <span class="phase-feel">What you feel: Emotional flatness, low drive, or zero libido—making you wonder if you "broke" yourself.</span>
+        </div>
+        <span class="chevron">▾</span>
+      </button>
+      <div class="phase-body">
+        <h3>1. Why Everything Suddenly Feels Flat</h3>
+        <p>If you drive at 125 mph for years and slow down to 25 mph, you feel stopped. During Weeks 2 and 3, your brain realizes cheap dopamine isn't coming back and enters <strong>deep repair mode</strong>—temporarily lowering excitatory chemicals while rebuilding your dopamine receptors. The Flatline is not damage; it is the cast around a healing bone.</p>
+
+        <h3>2. Never Do a "Functionality Test"</h3>
+        <p>The #1 trap in Week 2 is panicking over low libido and saying, <em>"I'll just look for 30 seconds to make sure I still work."</em> Testing breaks the cast mid-healing and resets the process. Your drive isn't dead—it's hibernating and recharging for real life.</p>
+
+        <h3>3. The 4 Pillars to Cross the Desert</h3>
+        <ul>
+          <li><strong>Don't trust your mood:</strong> Treat flat feelings as temporary chemistry, not truth. Run on clean routine for 10 days.</li>
+          <li><strong>Raise physical intensity:</strong> Endorphins are the fastest antidote to Flatline numbness—lift heavy, sprint, or train hard until you sweat.</li>
+          <li><strong>Forced socialization:</strong> Isolation in the desert creates relapses. Spend time around real people even if you feel quiet.</li>
+          <li><strong>Learn something difficult:</strong> Feed your brain "fibrous" stimulation (a skill, instrument, coding, or challenging reading) to accelerate neuroplasticity.</li>
+        </ul>
+
+        <div class="action-box">
+          <strong>Daily Reset (Mental + Physical):</strong> Commit to 20–30 minutes of intense physical sweat today + 15 minutes learning a real-world skill offline. Let your body generate natural chemistry while your receptors heal.
+        </div>
+
+        <div class="ebook-ref-box">
+          <span class="ebook-ref-title">📘 Go Deeper in the eBook for Phase 3 (Days 14–21)</span>
+          <ul>
+            <li>CHAPTER 11: WEEKS 2 AND 3 - THE "FLATLINE" (THE DESERT)</li>
+          </ul>
+          <a href="https://drive.google.com/file/d/1VNDKx10G0PeOIlK4OMauKnPdEP52xqWM/view" target="_blank" rel="noopener" class="ebook-inline-link">Open eBook in Google Drive to read Chapter 11 →</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- PHASE 4 -->
+    <div class="phase-card" data-keywords="day 22 day 23 day 24 day 25 day 26 day 27 week 4 transmutation energy restlessness anxiety high libido earned dopamine advance payment rule habits chapter 5 chapter 13 chapter 14">
+      <button class="phase-trigger">
+        <div>
+          <span class="phase-tag">PHASE 4 • DAYS 22 TO 27</span>
+          <span class="phase-name">The Energy Shift (Transmutation &amp; Earned Dopamine)</span>
+          <span class="phase-feel">What you feel: Restless drive, sharper focus, and intense energy returning all at once.</span>
+        </div>
+        <span class="chevron">▾</span>
+      </button>
+      <div class="phase-body">
+        <h3>1. The Lie of "High Libido" vs. Real Voltage</h3>
+        <p>As the Flatline lifts, raw energy returns. Unused sexual and mental energy feels like anxiety—and many people relapse just to "let off steam." Don't waste rocket fuel on a campfire. Rename that restless feeling immediately: <strong>"My battery is at 100%."</strong></p>
+
+        <h3>2. How to Transmute Energy Immediately</h3>
+        <ul>
+          <li><strong>Never sit still with high charge:</strong> Move straight into your hardest work task (Deep Work), a heavy workout, or a creative project.</li>
+          <li><strong>Replace Cheap Dopamine with Earned Dopamine:</strong> Restore nature's original equation—<em>effort first, reward second</em>. Sweat, creation, real-world social connection, and learning leave pride instead of a crash.</li>
+        </ul>
+
+        <h3>3. The Advance Payment Rule</h3>
+        <p>From today on: <strong>Create before you consume.</strong> Want to watch a movie or relax? Earn it first with 20 pages of reading, a workout, or finishing a priority task. Leisure feels twice as good without guilt.</p>
+
+        <div class="action-box">
+          <strong>Daily Reset (Mental + Physical):</strong> Channel your first burst of energy today into 45 minutes of focused building (work, fitness, or a personal project) before touching any entertainment.
+        </div>
+
+        <div class="ebook-ref-box">
+          <span class="ebook-ref-title">📘 Go Deeper in the eBook for Phase 4 (Days 22–27)</span>
+          <ul>
+            <li>CHAPTER 5: THE LIE OF "HIGH LIBIDO"</li>
+            <li>CHAPTER 13: SEXUAL TRANSMUTATION (THE ALCHEMY OF SUCCESS)</li>
+            <li>CHAPTER 14: REPLACING CHEAP DOPAMINE (PLEASURE) (deserved)</li>
+          </ul>
+          <a href="https://drive.google.com/file/d/1VNDKx10G0PeOIlK4OMauKnPdEP52xqWM/view" target="_blank" rel="noopener" class="ebook-inline-link">Open eBook in Google Drive to read Chapters 5, 13 &amp; 14 →</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- PHASE 5 -->
+    <div class="phase-card" data-keywords="day 28 day 29 day 30 lifetime plan relapse chaser effect never twice identity 3 iron laws digital fasting sleep habits chapter 15 chapter 16 chapter 1 chapter 2 chapter 3 chapter 4">
+      <button class="phase-trigger">
+        <div>
+          <span class="phase-tag">PHASE 5 • DAYS 28 TO 30+</span>
+          <span class="phase-name">Lifetime Armor (Relapse Protocol &amp; New Identity)</span>
+          <span class="phase-feel">What you feel: Confidence—and the hidden danger of complacency ("I'm cured, I can relax").</span>
+        </div>
+        <span class="chevron">▾</span>
+      </button>
+      <div class="phase-body">
+        <h3>1. If You Ever Slip: The Emergency Rescue Protocol</h3>
+        <p>A single slip is a scraped knee; toxic shame is shooting yourself in the foot. If you ever stumble:</p>
+        <ul>
+          <li><strong>Stop the bleeding immediately:</strong> One slip does not erase 30 days of healing. Never turn a 10-minute mistake into a weekend binge.</li>
+          <li><strong>Respect the Chaser Effect (48h Alert):</strong> For 24–48 hours after a slip, old neural pathways wake up hungry. Return to strict Week 1 rules for two days until the wave settles.</li>
+          <li><strong>Never Two Days in a Row:</strong> Run a cold autopsy (what happened 2 hours prior? which HALT trigger fired?), fix the gap, and make tomorrow flawless.</li>
+        </ul>
+
+        <h3>2. Identity Shift: "I Don't Do That"</h3>
+        <p>Stop saying "I'm trying to quit." That keeps you in willpower mode. Step into a new identity: <em>"I don't trade my focus and drive for pixels—it's beneath my standard."</em></p>
+
+        <h3>3. The 3 Iron Laws (Permanent Guardrails)</h3>
+        <ul>
+          <li><strong>Law 1 — The Bedroom Is Sacred:</strong> Phones never sleep beside your bed. Ever.</li>
+          <li><strong>Law 2 — Porn Is the Red Line:</strong> There is no "moderate" use of supernormal sexual stimulation. Keep it at zero.</li>
+          <li><strong>Law 3 — Create Before You Consume:</strong> Own your first morning hour offline before opening the digital world.</li>
+        </ul>
+
+        <div class="action-box">
+          <strong>Weekly Maintenance Ritual:</strong> Schedule one half-day or full day of <strong>Digital Intermittent Fasting</strong> each week (e.g., Sunday morning offline) to keep your dopamine receptors sharp permanently.
+        </div>
+
+        <div class="ebook-ref-box">
+          <span class="ebook-ref-title">📘 Go Deeper in the eBook for Phase 5 &amp; Core Science</span>
+          <ul>
+            <li>CHAPTER 15: WHAT TO DO IF YOU RELAPSE?</li>
+            <li>CHAPTER 16: THE LIFETIME PLAN (THE NEW IDENTITY)</li>
+            <li>CHAPTER 1: YOU ARE NOT ALONE (AND IT'S NOT 100% YOUR FAULT)</li>
+            <li>CHAPTER 2: WHAT YOU LOST (AND WHAT YOU WILL GAIN BACK)</li>
+            <li>CHAPTER 3: THE DOPAMINE HIJACKING (WHY DO YOU WANT WHAT (Doesn't like it))</li>
+            <li>CHAPTER 4: THE COOLIDGE EFFECT AND INFINITE NOVELTY</li>
+          </ul>
+          <a href="https://drive.google.com/file/d/1VNDKx10G0PeOIlK4OMauKnPdEP52xqWM/view" target="_blank" rel="noopener" class="ebook-inline-link">Open eBook in Google Drive to read Chapters 15–16 &amp; Core Chapters 1–4 →</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Offline PDF Download Box -->
+    <div class="pdf-card" id="pdfDownload">
+      <span class="nav-label" style="margin-bottom:6px;">📘 LIFETIME OFFLINE COPY INCLUDED</span>
+      <h2 style="font-size:21px; color:#fff; margin-bottom:8px;">Complete 16-Chapter Clickable PDF</h2>
+      <p style="font-size:14.5px; color:#cbd5e1; margin-bottom:0;">
+        Download the full <em>Free Mind Protocol</em> eBook to read chapter-by-chapter alongside each stage on any device.
+      </p>
+      <a href="https://drive.google.com/file/d/1VNDKx10G0PeOIlK4OMauKnPdEP52xqWM/view" target="_blank" rel="noopener" class="pdf-btn">
+        DOWNLOAD CLICKABLE PDF →
+      </a>
+    </div>
+
+    <div class="footer">Free Mind Protocol • Private Member Access</div>
+  </div>
+
+  <script>
+    // === LIVE CRAVING NAVIGATOR DATA ===
+    const SOS_DATA = {
+      negotiator: {
+        title: "Shut Down the 'Used Car Salesman'",
+        html: `
+          <div class="sos-step"><strong>1. Expose the Lie (10 sec):</strong> Say out loud: <em>"That calm voice saying 'just 5 minutes' is not logic—it is my dopamine system trying to get its old supply back."</em> Never debate it.</div>
+          <div class="sos-step"><strong>2. Fast-Forward the Movie:</strong> Picture yourself 10 seconds AFTER clicking—cold screen, drained energy, quiet regret. Feel the crash now.</div>
+          <div class="sos-step phys"><strong>3. Physical Swap (3 min):</strong> Put your phone face down in another room, walk to the kitchen, and make cold lemon water, coffee, or a quick real snack—no screens.</div>
+        `
+      },
+      urge: {
+        title: "Emergency Urge Breaker (10-Minute Override)",
+        html: `
+          <div class="sos-step"><strong>1. Biological Reset (60 sec):</strong> Take <strong>5 Physiological Sighs</strong> (two quick inhales through your nose + one long slow exhale through your mouth) OR splash ice-cold water on your face and wrists.</div>
+          <div class="sos-step phys"><strong>2. Change Location Now:</strong> Stand up immediately and leave the room. Knock out 15 push-ups or walk outside without your phone.</div>
+          <div class="sos-step"><strong>3. The 10-Minute Deal:</strong> Don't fight "forever." Start the 10-minute timer below and stay away from screens until it hits zero—the wave breaks on its own.</div>
+          <div class="timer-strip">
+            <div>
+              <div style="font-size:11px; color:#9aa4b2; text-transform:uppercase; font-weight:700;">10-Minute Urge Timer</div>
+              <div class="timer-readout" id="urgeTimer">10:00</div>
+            </div>
+            <button class="timer-btn" id="startUrgeTimer">START 10 MIN</button>
+          </div>
+        `
+      },
+      halt: {
+        title: "HALT-B Emotional Trigger Reset",
+        html: `
+          <div class="sos-step"><strong>1. Name the Real Discomfort:</strong> You don't want pixels—you want relief. Which one is hitting you right now? <strong>Hungry, Angry/Stressed, Lonely, Tired, or Bored?</strong></div>
+          <div class="sos-step phys"><strong>2. Match the Real Fix (5 min):</strong><br>
+          • <em>Hungry:</em> Water + protein/fruit.<br>
+          • <em>Stressed:</em> 20 push-ups or brisk walk.<br>
+          • <em>Lonely:</em> Call someone (voice) or step into a public place.<br>
+          • <em>Tired:</em> Eyes closed for 10 min—no blue light.<br>
+          • <em>Bored:</em> Pick 1 hands-on task or book for 10 min.</div>
+        `
+      },
+      flatline: {
+        title: "Flatline Protection (Do NOT 'Test' Yourself)",
+        html: `
+          <div class="sos-step"><strong>1. Reality Check:</strong> Feeling flat, numb, or having zero libido in Weeks 2–3 means your brain is actively repairing dopamine receptors. Nothing is broken.</div>
+          <div class="sos-step"><strong>2. Red-Line Rule:</strong> Do NOT "check" adult content to test if you still react. That breaks the cast while the bone is healing.</div>
+          <div class="sos-step phys"><strong>3. Generate Endorphins Today:</strong> Don't wait for motivation. Do 20 minutes of hard sweat (weights, running, or fast push-ups/squats) and get around real people.</div>
+        `
+      },
+      energy: {
+        title: "Transmute High Voltage Into Drive",
+        html: `
+          <div class="sos-step"><strong>1. Reframe Immediately:</strong> Say: <em>"I'm not anxious or horny—my battery is at 100%."</em> Unused drive turns into restlessness if you sit still.</div>
+          <div class="sos-step phys"><strong>2. Direct the Steam (15–30 min):</strong> Attack your hardest work task, hit a heavy workout, or build something with your hands right now. Burn the voltage into real-world progress.</div>
+        `
+      },
+      relapse: {
+        title: "Relapse Rescue (Kill the Chaser Effect)",
+        html: `
+          <div class="sos-step"><strong>1. Stop the Bleeding:</strong> One slip does NOT erase your progress. Close the tab now—never turn a 10-minute mistake into a weekend binge.</div>
+          <div class="sos-step"><strong>2. Drop Toxic Shame:</strong> Shame triggers another relapse. Be a cold scientist: ask what happened 2 hours prior and which HALT trigger fired.</div>
+          <div class="sos-step phys"><strong>3. 48-Hour High Alert:</strong> Old pathways wake up hungry for 48 hours (Chaser Effect). Enforce <strong>Never Two Days in a Row</strong>—charge your phone outside the bedroom tonight and get a hard workout tomorrow.</div>
+        `
+      }
+    };
+
+    const sosPanel = document.getElementById("sosPanel");
+    const sosTitle = document.getElementById("sosTitle");
+    const sosContent = document.getElementById("sosContent");
+    const moodBtns = document.querySelectorAll(".mood-btn");
+    let timerInterval = null;
+
+    function clearUrgeTimer() {
+      if (timerInterval) { clearInterval(timerInterval); timerInterval = null; }
+    }
+
+    moodBtns.forEach(btn => {
+      btn.addEventListener("click", () => {
+        clearUrgeTimer();
+        const key = btn.dataset.sos;
+        moodBtns.forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+
+        sosTitle.textContent = SOS_DATA[key].title;
+        sosContent.innerHTML = SOS_DATA[key].html;
+        sosPanel.classList.add("open");
+        sosPanel.scrollIntoView({ behavior: "smooth", block: "nearest" });
+
+        if (key === "urge") {
+          const startBtn = document.getElementById("startUrgeTimer");
+          const readout = document.getElementById("urgeTimer");
+          startBtn.addEventListener("click", () => {
+            clearUrgeTimer();
+            let seconds = 600;
+            startBtn.textContent = "RUNNING...";
+            startBtn.disabled = true;
+            timerInterval = setInterval(() => {
+              seconds--;
+              const m = String(Math.floor(seconds / 60)).padStart(2, "0");
+              const s = String(seconds % 60).padStart(2, "0");
+              readout.textContent = `${m}:${s}`;
+              if (seconds <= 0) {
+                clearUrgeTimer();
+                readout.textContent = "WAVE BROKEN ✔";
+                startBtn.textContent = "RESTART";
+                startBtn.disabled = false;
+              }
+            }, 1000);
+          });
+        }
+      });
+    });
+
+    document.getElementById("sosClose").addEventListener("click", () => {
+      clearUrgeTimer();
+      sosPanel.classList.remove("open");
+      moodBtns.forEach(b => b.classList.remove("active"));
+    });
+
+    // === ACCORDION PHASES ===
+    const phaseCards = document.querySelectorAll(".phase-card");
+    phaseCards.forEach(card => {
+      card.querySelector(".phase-trigger").addEventListener("click", () => {
+        card.classList.toggle("open");
+      });
+    });
+
+    // === LIVE SEARCH WITH STATUS & HINTS ===
+    const searchInput = document.getElementById("searchInput");
+    const searchStatus = document.getElementById("searchStatus");
+    const noResults = document.getElementById("noResults");
+    const hintChips = document.querySelectorAll(".hint-chip");
+
+    function runSearch() {
+      const q = searchInput.value.trim().toLowerCase();
+      let visibleCount = 0;
+
+      if (!q) {
+        searchStatus.classList.remove("visible");
+        searchStatus.innerHTML = "";
+        noResults.style.display = "none";
+        phaseCards.forEach((card, idx) => {
+          card.classList.remove("hidden");
+          if (idx === 0) card.classList.add("open");
+        });
+        return;
+      }
+
+      phaseCards.forEach(card => {
+        const text = (card.dataset.keywords + " " + card.innerText).toLowerCase();
+        if (text.includes(q)) {
+          card.classList.remove("hidden");
+          card.classList.add("open");
+          visibleCount++;
+        } else {
+          card.classList.add("hidden");
+        }
+      });
+
+      searchStatus.classList.add("visible");
+      if (visibleCount > 0) {
+        searchStatus.innerHTML = `Showing <strong>${visibleCount}</strong> matching stage(s) below for "<strong>${searchInput.value.trim()}</strong>" — expanded automatically.`;
+        noResults.style.display = "none";
+      } else {
+        searchStatus.innerHTML = `No exact match for "<strong>${searchInput.value.trim()}</strong>". Covered topics: <strong>negotiator, urge, bored, stress, lonely, sleep, flatline, energy, relapse, habits</strong>.`;
+        noResults.style.display = "block";
+      }
+    }
+
+    searchInput.addEventListener("input", runSearch);
+
+    hintChips.forEach(chip => {
+      chip.addEventListener("click", () => {
+        searchInput.value = chip.dataset.word;
+        runSearch();
+      });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Day 2 Unlocked — Override Autopilot | Free Mind Protocol</title>
+
+  <!-- Google Analytics 4 -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=SEU_ID_GA4"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'SEU_ID_GA4');
+  </script>
+
+  <!-- Microsoft Clarity -->
+  <script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+      c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+      t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+      y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "SEU_ID_CLARITY");
+  </script>
+
+  <style>
+    :root {
+      --bg: #0b0d10;
+      --card: #14181f;
+      --border: #232a36;
+      --text: #e6eaf0;
+      --muted: #9aa4b2;
+      --accent: #ef4444;
+      --green: #22c55e;
+      --amber: #f59e0b;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      line-height: 1.65;
+      padding: 20px 16px 64px;
+    }
+    .container { max-width: 650px; margin: 0 auto; }
+
+    /* Progress Stepper */
+    .stepper {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      margin-bottom: 22px;
+    }
+    .step-pill {
+      background: #12161e;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 6px;
+      text-align: center;
+      font-size: 11px;
+      font-weight: 700;
+      color: #64748b;
+    }
+    .step-pill.done {
+      border-color: rgba(34,197,94,0.4);
+      background: rgba(34,197,94,0.06);
+      color: #4ade80;
+    }
+    .step-pill.active {
+      border-color: var(--green);
+      background: rgba(34,197,94,0.16);
+      color: #fff;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #86efac;
+      border: 1px solid rgba(34,197,94,0.35);
+      padding: 6px 12px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+      background: rgba(34,197,94,0.08);
+    }
+    h1 { font-size: 30px; line-height: 1.16; font-weight: 800; color: #fff; margin-bottom: 14px; }
+    p { margin-bottom: 15px; font-size: 16px; }
+
+    .science-strip {
+      background: #10141b;
+      border: 1px solid #263042;
+      border-left: 3px solid var(--amber);
+      border-radius: 0 12px 12px 0;
+      padding: 15px 16px;
+      margin: 20px 0;
+      font-size: 15px;
+      color: #cbd5e1;
+    }
+    .science-strip strong { color: #fde68a; }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px;
+      margin: 22px 0;
+    }
+    .step-label {
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--amber);
+      margin-bottom: 8px;
+      display: block;
+    }
+    h2 { font-size: 22px; color: #fff; margin-bottom: 12px; }
+    h3 { font-size: 17px; color: #fff; margin: 18px 0 8px; }
+    .quote-box {
+      background: #0b0d10;
+      border: 1px dashed #475569;
+      border-radius: 10px;
+      padding: 16px;
+      margin: 12px 0 18px;
+      text-align: center;
+      font-size: 17px;
+      font-weight: 700;
+      color: #fff;
+    }
+    ul { padding-left: 20px; margin-bottom: 16px; }
+    ul li { margin-bottom: 10px; font-size: 15.5px; }
+    .callout-why {
+      border-left: 3px solid var(--green);
+      background: rgba(34,197,94,0.06);
+      padding: 14px 16px;
+      border-radius: 0 10px 10px 0;
+      margin: 18px 0;
+      font-size: 15px;
+    }
+    .callout-warn {
+      border-left: 3px solid var(--accent);
+      background: rgba(239,68,68,0.07);
+      padding: 14px 16px;
+      border-radius: 0 10px 10px 0;
+      margin: 18px 0;
+      font-size: 15px;
+    }
+    .callout-why strong { color: #86efac; }
+    .callout-warn strong { color: #fca5a5; }
+    .next-box {
+      background: linear-gradient(180deg, #161b24 0%, #101319 100%);
+      border: 1px solid #2e3748;
+      border-radius: 16px;
+      padding: 24px 22px;
+      text-align: center;
+      margin-top: 26px;
+    }
+    .teaser-tag {
+      display: inline-block;
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #fde68a;
+      background: rgba(245,158,11,0.12);
+      border: 1px solid rgba(245,158,11,0.3);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    .footer { text-align: center; margin-top: 36px; font-size: 12px; color: #64748b; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="stepper">
+      <div class="step-pill done">✔ DAY 1<br>Algorithm</div>
+      <div class="step-pill active">● DAY 2<br>Nervous Sys</div>
+      <div class="step-pill">🔒 DAY 3<br>The Illusion</div>
+      <div class="step-pill">🔒 DAY 4–30<br>Full Rewire</div>
+    </div>
+
+    <div class="badge">🔓 LEVEL 2 UNLOCKED • DAY 2 OF 3</div>
+
+    <h1>Break the Trance + Override Your Nervous System</h1>
+    <p>Yesterday you blinded the external enemy—the algorithm. Today we go deeper, straight into the internal enemy: <strong>autopilot</strong>.</p>
+    <p>Have you ever noticed how your hand unlocks your phone and opens an app before your conscious mind even agrees? And the harder you yell "STOP" inside your head, the stronger the urge gets?</p>
+
+    <div class="science-strip">
+      <strong>Why Fighting Cravings Backfires:</strong> Harvard psychologist <strong>Daniel Wegner</strong> proved the <em>White Bear Paradox</em>—the harder you force yourself NOT to think of something, the louder your brain replays it. Habit expert <strong>James Clear</strong> adds the fix: you don't beat autopilot with willpower; you insert a 3-second pattern interrupt and change your physical state immediately.
+    </div>
+
+    <div class="card">
+      <span class="step-label">DAY 2 PROTOCOL • 4 MINUTES TOTAL</span>
+      <h2>Snap the Loop, Reset the Body</h2>
+
+      <h3>Step 1 — Install the 3-Second Circuit Breaker (1 minute)</h3>
+      <p>Open your Notes app, type the exact line below, screenshot it, and set it as your <strong>lock screen wallpaper</strong> for the next 48 hours:</p>
+      <div class="quote-box">"Is this real desire—or did the algorithm just pull your leash?"</div>
+      <p><strong>The Third-Person Callout:</strong> The next time an urge hits today, do NOT argue with it. Say this <strong>out loud</strong> (even in a whisper): <em>"My brain is trying to hijack me for cheap dopamine right now."</em></p>
+
+      <h3>Step 2 — The 60-Second Physiological Reset + Kinetic Shift (3 minutes)</h3>
+      <p>Try this <strong>right now</strong> so your body learns the feeling of shutting down tension on command:</p>
+      <ul>
+        <li><strong>The Physiological Sigh (5 cycles):</strong> Take one deep inhale through your nose, immediately add a second short "top-off" sniff through your nose to fully expand your lungs, then exhale slowly through your mouth. Repeat 5 times—notice your chest drop on rep 3.</li>
+        <li><strong>Immediate Physical Shift (pick one, screen-free):</strong> Step outside for a crisp <strong>5-minute walk with no phone</strong> in your pocket, OR drop and do <strong>15 push-ups / 20 squats</strong> followed by splashing cold water on your face and wrists.</li>
+      </ul>
+
+      <div class="callout-why">
+        <strong>Why this hits harder than Day 1:</strong> Naming the urge in the third person pulls blood flow out of the impulsive limbic system and back into your rational prefrontal cortex—breaking the trance in seconds. Pairing the double-inhale breath with quick movement drops your heart rate and floods you with clean natural energy, making self-control feel sharp and energizing instead of exhausting.
+      </div>
+
+      <div class="callout-warn">
+        <strong>What happens if you skip this:</strong> You stay trapped in the White Bear loop—fighting your own thoughts in silence until exhaustion wins, unlocking your phone on autopilot, and waking up from the trance only after the tab is closed.
+      </div>
+    </div>
+
+    <div class="next-box">
+      <div class="teaser-tag">🔥 TOMORROW IS THE TURNING POINT</div>
+      <h2 style="font-size:20px; margin-bottom:8px;">🔒 Day 3 Unlocks in 24 Hours</h2>
+      <p style="font-size:15px; color:#cbd5e1; margin-bottom:0;">
+        Watch your inbox tomorrow for <strong>Day 3: Destroy the Trailer</strong>—the neuroscience behind the <em>Coolidge Effect</em> (why one more click never satisfies you), the 10-second mental switch that kills the craving before you tap, and the exact warning about what hits on <strong>Day 4</strong>.
+      </p>
+    </div>
+
+    <div class="footer">Free Mind Protocol • Private Cognitive Reset</div>
+  </div>
+</body>
+</html>

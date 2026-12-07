@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Free Mind Protocol — Day 1: Blind the Sniper</title>
+
+  <!-- Google Analytics 4 -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=SEU_ID_GA4"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'SEU_ID_GA4');
+  </script>
+
+  <!-- Microsoft Clarity -->
+  <script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+      c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+      t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+      y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "SEU_ID_CLARITY");
+  </script>
+
+  <style>
+    :root {
+      --bg: #0b0d10;
+      --card: #14181f;
+      --border: #232a36;
+      --text: #e6eaf0;
+      --muted: #9aa4b2;
+      --accent: #ef4444;
+      --green: #22c55e;
+      --amber: #f59e0b;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      line-height: 1.65;
+      padding: 20px 16px 64px;
+    }
+    .container { max-width: 650px; margin: 0 auto; }
+
+    /* Progress Stepper */
+    .stepper {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      margin-bottom: 22px;
+    }
+    .step-pill {
+      background: #12161e;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 6px;
+      text-align: center;
+      font-size: 11px;
+      font-weight: 700;
+      color: #64748b;
+    }
+    .step-pill.active {
+      border-color: var(--green);
+      background: rgba(34,197,94,0.12);
+      color: #86efac;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+      background: rgba(255,255,255,0.02);
+    }
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 8px var(--green);
+    }
+    h1 {
+      font-size: 31px;
+      line-height: 1.16;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 14px;
+      color: #fff;
+    }
+    .subtitle { font-size: 17px; color: #cbd5e1; margin-bottom: 22px; }
+    p { margin-bottom: 15px; font-size: 16px; color: var(--text); }
+
+    .science-strip {
+      background: #10141b;
+      border: 1px solid #263042;
+      border-left: 3px solid var(--amber);
+      border-radius: 0 12px 12px 0;
+      padding: 15px 16px;
+      margin: 20px 0;
+      font-size: 15px;
+      color: #cbd5e1;
+    }
+    .science-strip strong { color: #fde68a; }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px;
+      margin: 22px 0;
+    }
+    .step-label {
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--amber);
+      margin-bottom: 8px;
+      display: block;
+    }
+    h2 { font-size: 22px; color: #fff; margin-bottom: 12px; line-height: 1.25; }
+    h3 { font-size: 17px; color: #fff; margin: 18px 0 8px; }
+    ol { padding-left: 20px; margin-bottom: 16px; }
+    ol li { margin-bottom: 10px; font-size: 15.5px; }
+
+    .callout-why {
+      border-left: 3px solid var(--green);
+      background: rgba(34,197,94,0.06);
+      padding: 14px 16px;
+      border-radius: 0 10px 10px 0;
+      margin: 18px 0;
+      font-size: 15px;
+    }
+    .callout-warn {
+      border-left: 3px solid var(--accent);
+      background: rgba(239,68,68,0.07);
+      padding: 14px 16px;
+      border-radius: 0 10px 10px 0;
+      margin: 18px 0;
+      font-size: 15px;
+    }
+    .callout-why strong { color: #86efac; }
+    .callout-warn strong { color: #fca5a5; }
+
+    .lock-box {
+      background: linear-gradient(180deg, #161b24 0%, #101319 100%);
+      border: 1px solid #2e3748;
+      border-radius: 16px;
+      padding: 26px 22px;
+      margin-top: 28px;
+      text-align: center;
+    }
+    .lock-title { font-size: 20px; font-weight: 800; color: #fff; margin-bottom: 10px; }
+    .social-mini {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      color: #bbf7d0;
+      background: rgba(34,197,94,0.1);
+      border: 1px solid rgba(34,197,94,0.25);
+      padding: 6px 12px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+    }
+    .teaser-next {
+      background: rgba(245,158,11,0.08);
+      border: 1px solid rgba(245,158,11,0.25);
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 14px;
+      color: #fde68a;
+      margin-bottom: 18px;
+      text-align: left;
+    }
+    input[type="email"] {
+      width: 100%;
+      padding: 15px 16px;
+      border-radius: 10px;
+      border: 1px solid #334155;
+      background: #0b0d10;
+      color: #fff;
+      font-size: 16px;
+      margin-bottom: 12px;
+      outline: none;
+    }
+    input[type="email"]:focus { border-color: var(--green); }
+    button {
+      width: 100%;
+      padding: 16px;
+      border-radius: 10px;
+      border: none;
+      background: var(--green);
+      color: #052e16;
+      font-size: 16px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 0.1s ease, opacity 0.2s;
+    }
+    button:hover { opacity: 0.94; }
+    button:active { transform: scale(0.99); }
+    .fine-print { font-size: 12.5px; color: var(--muted); margin-top: 10px; margin-bottom: 0; }
+    .timer-box { display: none; padding-top: 8px; }
+    .timer-digits {
+      font-size: 36px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      color: var(--green);
+      letter-spacing: 0.04em;
+      margin: 12px 0;
+    }
+    .footer { text-align: center; margin-top: 36px; font-size: 12px; color: #64748b; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="stepper">
+      <div class="step-pill active">● DAY 1<br>Algorithm</div>
+      <div class="step-pill">🔒 DAY 2<br>Nervous Sys</div>
+      <div class="step-pill">🔒 DAY 3<br>The Illusion</div>
+      <div class="step-pill">🔒 DAY 4–30<br>Full Rewire</div>
+    </div>
+
+    <div class="badge"><span class="dot"></span> FREE MIND PROTOCOL • DAY 1 OF 3</div>
+
+    <h1>You Will Never Beat Porn With Willpower Alone.</h1>
+    <p class="subtitle">You are not weak—you are trying to out-discipline a billion-dollar machine engineered to read your impulses and set you up hours before you ever relapse.</p>
+
+    <p>Most relapses don't start on an adult website at midnight. They start at 2 PM—at lunch, in the bathroom, or on the couch—when you open Instagram, TikTok, or YouTube to kill five minutes.</p>
+    <p>The machine doesn't care what you promise yourself. It tracks how many milliseconds your eyes pause on suggestive bait, learns the exact hours you're alone, and loads the trigger all afternoon. By night, your rational brain is drained—and you simply follow the script it wrote for you.</p>
+
+    <div class="science-strip">
+      <strong>The Nobel-Prize Trap:</strong> Biologist <strong>Niko Tinbergen</strong> proved that birds will abandon their own real eggs to sit on a fake giant neon plaster egg—a <em>Supernormal Stimulus</em>. As Stanford psychiatrist <strong>Dr. Anna Lembke</strong> explains, social feeds and high-speed porn are giant plaster eggs for a human brain built for scarcity: every spike of cheap dopamine tilts your brain's balance toward restlessness and craving.
+    </div>
+
+    <p>Over the next 3 days, each step goes deeper than the last—turning self-control from a painful fight into a daily habit your brain actually enjoys. No boring spreadsheets. Just <strong>5 minutes a day</strong>.</p>
+
+    <div class="card">
+      <span class="step-label">DAY 1 PROTOCOL • 5 MINUTES TOTAL</span>
+      <h2>Blind the Sniper + The Kitchen Reset</h2>
+
+      <h3>Step 1 — Poison Your Algorithm Data (2 minutes)</h3>
+      <p>Stop tapping "Not Interested" while staring at suggestive videos—pausing long enough to tap that button already tells the machine it hooked your eye. Rewrite your profile right now:</p>
+      <ol>
+        <li>Open the app that feeds you the most visual bait (Instagram, TikTok, or YouTube).</li>
+        <li>Search <strong>3 completely non-sexual, hands-on topics</strong> (classic car restoration, woodworking, cooking, mechanics, finance, or history).</li>
+        <li>Open 3 videos, like them, and let them play through while you grab a glass of water.</li>
+        <li>From this exact second on, whenever visual bait appears, <strong>swipe past in under half a second</strong>—don't look, don't check comments, don't even pause to judge it.</li>
+      </ol>
+
+      <h3>Step 2 — The Kitchen Reset (3 minutes, screen-free)</h3>
+      <p>Right after Step 1, leave your phone <strong>face down in another room</strong>. Walk into the kitchen and make yourself something genuinely good from scratch: squeeze fresh lemon or orange into ice-cold water, brew a cup of coffee, or make a quick real snack. Drink or eat it slowly—no phone, no TV—just enjoy the flavor and temperature.</p>
+
+      <div class="callout-why">
+        <strong>Why this works immediately:</strong> The algorithm ignores your intentions; it only obeys watch time. Cutting your pause below half a second blinds its targeting fast. Stepping straight into a real physical reward teaches your nervous system that <em>putting the phone down feels good</em>—creating the first spark of a positive habit instead of deprivation.
+      </div>
+
+      <div class="callout-warn">
+        <strong>What happens if you skip this:</strong> Your account stays flagged as an easy target. Tomorrow afternoon the feed will inject fresh bait, tilt your dopamine seesaw into restlessness, and push you right back into the same late-night loop—no matter how determined you feel right now.
+      </div>
+    </div>
+
+    <div class="lock-box">
+      <div class="social-mini"><span class="dot"></span> 800+ people currently advancing through this reset</div>
+
+      <div id="formSection">
+        <div class="lock-title">🔒 Day 2 Unlocks in 24 Hours</div>
+        <div class="teaser-next">
+          <strong>Coming tomorrow (goes even deeper than Day 1):</strong> Why fighting an urge makes it 2x stronger—and the 60-second nervous-system override used by elite performers to drop cravings physically on command.
+        </div>
+        <p style="font-size:14.5px; color:var(--muted); margin-bottom:16px;">
+          Compulsive brains try to binge all 3 days in four minutes and change nothing. Waiting 24 hours is part of the rewiring. Enter your email to get daily stay-strong check-ins and your private Day 2 link tomorrow:
+        </p>
+        <form id="leadForm">
+          <input type="email" id="emailInput" placeholder="Enter your best email..." required />
+          <button type="submit" id="submitBtn">UNLOCK DAY 2 IN 24 HOURS →</button>
+        </form>
+        <p class="fine-print">Private, discreet inbox delivery.</p>
+      </div>
+
+      <div class="timer-box" id="timerSection">
+        <div class="lock-title">✅ Day 1 Complete — Day 2 Countdown Active</div>
+        <div class="timer-digits" id="countdown">23:59:59</div>
+        <p style="font-size:15px; color:#cbd5e1; margin-bottom:10px;">
+          Watch your inbox for your daily check-in and your private link to <strong>Day 2: Override the Nervous System</strong> when this clock hits zero.
+        </p>
+        <p class="fine-print">Feel a small itch to peek early? Smile—that's your dopamine system demanding instant reward. Waiting out this timer is your first real victory.</p>
+      </div>
+    </div>
+
+    <div class="footer">Free Mind Protocol • Private Cognitive Reset</div>
+  </div>
+
+  <script>
+    const APPS_SCRIPT_URL = "URL_DO_SEU_APPS_SCRIPT";
+    const STORAGE_KEY = "fm_day1_started_at";
+    const LOCK_MS = 24 * 60 * 60 * 1000;
+
+    const formSection = document.getElementById("formSection");
+    const timerSection = document.getElementById("timerSection");
+    const countdownEl = document.getElementById("countdown");
+    const form = document.getElementById("leadForm");
+    const submitBtn = document.getElementById("submitBtn");
+
+    function startCountdown(startTs) {
+      formSection.style.display = "none";
+      timerSection.style.display = "block";
+      function tick() {
+        const remaining = (startTs + LOCK_MS) - Date.now();
+        if (remaining <= 0) {
+          countdownEl.textContent = "CHECK YOUR INBOX";
+          return;
+        }
+        const h = String(Math.floor(remaining / 3600000)).padStart(2, "0");
+        const m = String(Math.floor((remaining % 3600000) / 60000)).padStart(2, "0");
+        const s = String(Math.floor((remaining % 60000) / 1000)).padStart(2, "0");
+        countdownEl.textContent = `${h}:${m}:${s}`;
+        setTimeout(tick, 1000);
+      }
+      tick();
+    }
+
+    const saved = localStorage.getItem(STORAGE_KEY);
+    if (saved) startCountdown(Number(saved));
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const email = document.getElementById("emailInput").value.trim();
+      if (!email) return;
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = "LOCKING IN YOUR TIMER...";
+
+      try {
+        const body = new URLSearchParams();
+        body.append("email", email);
+        await fetch(APPS_SCRIPT_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "application/x-www-form-urlencoded" },
+          body: body.toString()
+        });
+      } catch (err) {
+        console.error(err);
+      }
+
+      if (typeof gtag === "function") {
+        gtag("event", "generate_lead", { method: "day1_email_lock" });
+      }
+
+      const now = Date.now();
+      localStorage.setItem(STORAGE_KEY, String(now));
+      startCountdown(now);
+    });
+  </script>
+</body>
+</html>
