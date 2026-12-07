@@ -1,6 +1,6 @@
 // === CONFIGURE SEUS LINKS AQUI ===
-const LINK_DIA_2 = "https://SEU-USUARIO.github.io/SEU-REPO/d2-trance.html";
-const LINK_DIA_3 = "https://SEU-USUARIO.github.io/SEU-REPO/d3-trailer.html";
+const LINK_DIA_2 = "https://protocolfreemind.github.io/free/d2-trance.html";
+const LINK_DIA_3 = "https://protocolfreemind.github.io/free/d3-trailer.html";
 const LINK_STRIPE = "https://buy.stripe.com/9B64gB9Zm10MdiVa2M8k800";
 const NOME_REMETENTE = "Free Mind Protocol";
 
@@ -80,7 +80,6 @@ function enviarEmailsDiarios() {
     const mot2 = String(dados[i][4] || "").trim().toUpperCase();
     const dia3 = String(dados[i][5] || "").trim().toUpperCase();
     const mot3 = String(dados[i][6] || "").trim().toUpperCase();
-    const dia4 = String(dados[i][7] || "").trim().toUpperCase();
 
     if (!email || isNaN(dataCadastro)) continue;
 
@@ -146,7 +145,7 @@ function enviarEmailsDiarios() {
         body:
           "Hey,\n\n" +
           "Today is the turning point of the 3-day reset.\n\n" +
-          "You'll see the neuroscience behind why one more click never satisfies you (the Coolidge Effect), learn the 10-second mental fast-forward that kills the urge before you tap, and see what to prepare for starting tomorrow on Day 4.\n\n" +
+          "You'll see the neuroscience behind why one more click never satisfies you (the Coolidge Effect), learn the 10-second mental fast-forward that kills the urge before you tap, and complete your 10-minute offline win.\n\n" +
           "Open Day 3 here:\n" + LINK_DIA_3 + "\n\n" +
           "— Free Mind Protocol"
       });
@@ -163,32 +162,11 @@ function enviarEmailsDiarios() {
         body:
           "Hey,\n\n" +
           "Quick reminder before tonight hits: charge your phone outside your bedroom and enjoy your 10-minute offline win.\n\n" +
-          "Tomorrow is when the Day 4 Negotiator usually shows up. Ready to unlock the full Day 4–30 Interactive System + Live Craving Navigator + Clickable 16-Chapter PDF?\n" +
-          LINK_STRIPE + "\n\n" +
+          "Open Day 3 here:\n" + LINK_DIA_3 + "\n\n" +
           "— Free Mind Protocol"
       });
       sheet.getRange(i + 1, 7).setValue("YES");
       continue;
-    }
-
-    // 6) 72h -> Resgate do Dia 4 ($19.90)
-    if (horasPassadas >= 72 && dia4 !== "YES") {
-      MailApp.sendEmail({
-        to: email,
-        name: NOME_REMETENTE,
-        subject: "Watch out for the voice today (Day 4)",
-        body:
-          "Hey,\n\n" +
-          "Right around Day 4, a quiet, rational-sounding voice usually shows up:\n" +
-          "\"You proved you can stop. Just 5 minutes won't ruin anything.\"\n\n" +
-          "That's not logic—that's your dopamine system negotiating to get its old supply back.\n\n" +
-          "More than 800 people are using the full Day 4–30 Interactive Reset System—including the 24/7 Live Craving Navigator (tap what you feel anytime an urge hits) plus the complete 16-chapter clickable PDF for offline access.\n\n" +
-          "You already built real momentum over the last 3 days. Don't hand it back to the algorithm tonight.\n\n" +
-          "Continue to Day 4 here ($19.90 one-time • discreet billing • 7-day guarantee):\n" +
-          LINK_STRIPE + "\n\n" +
-          "— Free Mind Protocol"
-      });
-      sheet.getRange(i + 1, 8).setValue("YES");
     }
   }
 }
